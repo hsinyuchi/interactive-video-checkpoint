@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>互動影音館 ｜ Sylvia's Interactive Video Hub</title>
+  <meta name="description" content="Sylvia's Interactive Video Hub 互動影音館：精選高中職英語教學影片轉化為防快轉分段檢核自學課堂，整合是非、點選填空、單選與生活反思多元題型、個人成績圖卡匯出、Google Classroom 雲端派發連結與教師導學即時儀表板。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            paperAlt: '#F4F2ED',
+            ink: '#18181B',
+            inkMuted: '#52525B',
+            hairline: '#E4E2DD',
+            navy: '#1E3A5F',
+            navyLight: '#2B4C7E',
+            bronze: '#92400E',
+            bronzeAccent: '#B45309',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #18181B;
+      font-family: 'Noto Sans TC', sans-serif;
+      letter-spacing: 0.02em;
+      line-height: 1.7;
+    }
+    .lesson-card {
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .lesson-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(30, 58, 95, 0.45);
+      box-shadow: 0 12px 28px rgba(30, 58, 95, 0.08);
+    }
+    .lesson-card:hover .thumb-img {
+      transform: scale(1.04);
+    }
+    .thumb-img {
+      transition: transform 0.35s ease;
+    }
+    .filter-pill-active {
+      background-color: #1E3A5F;
+      color: #FAF9F6;
+      border-color: #1E3A5F;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- 完全自足獨立頂部導覽列（不外洩任何私密總入口連結，亦不附屬於其他手冊） -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="w-8 h-8 rounded-full bg-navy text-amber-300 flex items-center justify-center text-sm shrink-0 shadow-sm">🎬</span>
+        <div class="truncate">
+          <span class="font-display font-bold tracking-[0.12em] text-sm sm:text-base text-navy uppercase">SYLVIA'S INTERACTIVE VIDEO HUB</span>
+          <span class="text-hairline mx-2 hidden sm:inline">|</span>
+          <span class="font-serif font-bold text-sm sm:text-base text-ink hidden sm:inline">互動影音館</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-paperAlt border border-hairline text-bronze">
+          非營利・非商業教學示範
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 刊頭總覽區 -->
+  <section class="border-b border-hairline bg-paper pt-12 pb-10 sm:pt-16 sm:pb-12 px-4 sm:px-8">
+    <div class="max-w-4xl mx-auto text-center space-y-5">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono tracking-[0.16em] text-bronze uppercase">
+        <span>SYLVIA'S INTERACTIVE VIDEO HUB</span>
+        <span class="w-6 h-px bg-bronze/40 hidden sm:inline-block"></span>
+        <span>防快轉檢核 ‧ 多元題型 ‧ 雲端數據導學</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-ink tracking-tight leading-snug">
+        互動影音館
+        <span class="font-display italic font-semibold text-navy block sm:inline sm:ml-3 text-2xl sm:text-4xl">
+          Interactive Video Hub
+        </span>
+      </h1>
+
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-inkMuted leading-relaxed">
+        將精選高中職英語教學影片轉化為<strong>「防快轉分段檢核」</strong>自主學習課堂——結合<strong>是非判斷、點選填空、單選推論與素養反思</strong>多元題型，保留慢速朗讀與核心英文字彙提示，並支援倍速播放與作答即時詳解。
+      </p>
+
+      <!-- 一頁全能雙效說明條 -->
+      <div class="max-w-3xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-left">
+        <div class="rounded-xl bg-paperAlt border border-hairline px-4 py-3 text-xs space-y-0.5">
+          <div class="font-bold text-navy">🏆 免設定開箱即用（100 分制獎狀圖卡）</div>
+          <p class="text-inkMuted">不需帳號、不需試算表！學生完成檢核點即可下載含英文鼓勵台詞的 100 分制成績獎狀（PNG）或列印 PDF 繳交。</p>
+        </div>
+        <div class="rounded-xl bg-paperAlt border border-hairline px-4 py-3 text-xs space-y-0.5">
+          <div class="font-bold text-bronze">☁️ 雙軌雲端派發（萬用 GAS ‧ 一鍵開房間）</div>
+          <p class="text-inkMuted">教師密碼解鎖後可自由切換「📊 第 2 階萬用 GAS 試算表（教學首選）」或「⚡ 第 3 階一鍵開房間（進階選配）」，全班作答即時彙整！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 館藏篩選與課次卡片總覽 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-8 py-10 sm:py-12 space-y-8">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-hairline">
+      <div class="flex flex-wrap items-center gap-2" id="track-filter-bar">
+        <button data-track="all" class="track-pill filter-pill-active px-3.5 py-1.5 rounded-lg border border-hairline text-xs sm:text-sm font-medium transition">
+          全部學制 (<span id="count-all">4</span>)
+        </button>
+        <button data-track="S" class="track-pill px-3.5 py-1.5 rounded-lg border border-hairline bg-white text-inkMuted hover:text-navy text-xs sm:text-sm font-medium transition">
+          🏫 普高 S (<span id="count-s">3</span>)
+        </button>
+        <button data-track="V" class="track-pill px-3.5 py-1.5 rounded-lg border border-hairline bg-white text-inkMuted hover:text-navy text-xs sm:text-sm font-medium transition">
+          🔧 技高 V (<span id="count-v">1</span>)
+        </button>
+        <span class="hidden sm:inline-block w-px h-5 bg-hairline mx-1"></span>
+        <button data-level="all" class="level-pill filter-pill-active px-3 py-1.5 rounded-lg border border-hairline text-xs font-medium transition">
+          全部程度
+        </button>
+        <button data-level="A1-A2" class="level-pill px-3 py-1.5 rounded-lg border border-hairline bg-white text-inkMuted hover:text-navy text-xs font-medium transition">
+          CEFR A1–A2
+        </button>
+        <button data-level="A2-B1" class="level-pill px-3 py-1.5 rounded-lg border border-hairline bg-white text-inkMuted hover:text-navy text-xs font-medium transition">
+          CEFR A2–B1
+        </button>
+      </div>
+
+      <div class="relative w-full lg:w-72">
+        <input id="hub-search" type="text" placeholder="搜尋課次或學制（如 S-B1L7、V-B3L2）..."
+          class="w-full px-3.5 py-2 pl-9 rounded-lg border border-hairline bg-white text-sm focus:outline-none focus:border-navy transition" />
+        <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
+    </div>
+
+    <div id="lesson-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+
+    <div id="empty-box" class="hidden text-center py-14 rounded-2xl bg-paperAlt border border-hairline">
+      <p class="font-serif font-bold text-lg text-ink">查無符合條件的互動影音課次</p>
+      <p class="text-xs sm:text-sm text-inkMuted mt-1">請嘗試清除搜尋關鍵字或切回「全部課次」</p>
+    </div>
+  </main>
+
+  <!-- 頁尾與非商業著作權保護聲明 -->
+  <footer class="mt-auto py-8 border-t border-hairline bg-paperAlt/80 text-xs text-inkMuted">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 space-y-3">
+      <div class="rounded-xl border border-hairline bg-white px-4 py-3 text-left leading-relaxed">
+        <p class="text-xs text-inkMuted">
+          <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-navy text-white font-mono text-[10px] font-bold align-middle">非營利・教育示範</span>
+          <strong class="text-ink font-serif">⚖️ 著作權聲明：</strong>本互動影音館透過 YouTube 官方 IFrame API 合法內嵌原公開頻道影片，<strong>未下載、未剪輯亦未儲存任何原始影音</strong>；原影片著作權完全歸屬原創作者、頻道或出版單位所有。僅供非營利教學研習示範，如原權利人認有不妥，請來信 <a href="mailto:hsinyuchi@sfsh.tn.edu.tw" class="text-navy underline underline-offset-2 font-mono">hsinyuchi@sfsh.tn.edu.tw</a>，將立即下架移除。
+        </p>
+      </div>
+      <div class="text-center text-[11px] text-inkMuted">
+        Sylvia's Interactive Video Hub ｜ CC BY-NC-SA 4.0 非營利教育分享
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 館藏課次清單（雙軌命名規範：普高 S-B#L# / 技高 V-B#L#，未來新增一課只需追加一個物件即可！）
+    const VIDEO_LESSONS = [
+      {
+        track: 'S',
+        trackLabel: '普高 Senior',
+        code: 'S-B1L7',
+        titleEn: 'From Trash to Triumph',
+        titleZh: '化腐朽為奇蹟：巴拉圭再生樂團',
+        publisher: '龍騰普高英文',
+        cefr: 'A1-A2',
+        cefrLabel: 'CEFR A1–A2 友善',
+        duration: '03:38',
+        videoId: 'O1oepefYA4M',
+        checkpointsSummary: '5 檢核點（是非 ‧ 點選填空 ‧ 單選 ‧ 反思）',
+        desc: '跟隨巴拉圭女孩 Ada 與拾荒叔叔用垃圾做出小提琴的真實奇蹟！全英文短句降階設計，附慢速美語朗讀、底部單字提示、倍速播放與雲端派發導學儀表板。',
+        lessonUrl: 's-b1l7.html',
+        keywords: 's-b1l7 b1l7 普高 senior from trash to triumph ada rios 再生樂團 巴拉圭 小提琴 a1 a2 龍騰'
+      },
+      {
+        track: 'S',
+        trackLabel: '普高 Senior',
+        code: 'S-B1L8',
+        titleEn: 'Convenience Stores',
+        titleZh: '便利超商：讓荷包大開的行銷秘密',
+        publisher: '龍騰普高英文',
+        cefr: 'A2-B1',
+        cefrLabel: 'CEFR A2–B1 核心',
+        duration: '02:48',
+        videoId: 'ZKmDr8fgXPY',
+        checkpointsSummary: '5 檢核點（是非 ‧ 點選填空 ‧ 單選 ‧ 反思）',
+        desc: '揭開「視線高度即購買高度」、結帳區衝動購物與座位區久坐加購三大行銷策略，支援成績圖卡匯出、Google Classroom 派發連結與即時教師導學儀表板。',
+        lessonUrl: 's-b1l8.html',
+        keywords: 's-b1l8 b1l8 普高 senior convenience stores 便利超商 行銷策略 衝動購物 a2 b1 龍騰'
+      },
+      {
+        track: 'S',
+        trackLabel: '普高 Senior',
+        code: 'S-B3L1',
+        titleEn: 'The Day I Broke the Rules',
+        titleZh: '打破規定的那一天（重補修三段切課版 ＋ 完整版）',
+        publisher: '龍騰普高英文',
+        cefr: 'A1-A2',
+        cefrLabel: 'CEFR A1–A2 友善',
+        duration: '48:54',
+        videoId: 'htXwy2VJiSU',
+        checkpointsSummary: '三段獨立單節（各附本節單字表）｜完整 20+1 題',
+        desc: '由左營高中 Sunny 老師精講全課 6 段與段考文法！專為重補修切為 Part 1–3 三節獨立進度（遲到請假不卡前節、內建本節單字表與列印功能），亦保留 20+1 題完整版供研習展示。',
+        lessonUrl: 's-b3l1.html',
+        parts: [
+          { label: 'Part 1 (P1–2)', url: 's-b3l1-p1.html', primary: true },
+          { label: 'Part 2 (P3–4)', url: 's-b3l1-p2.html', primary: true },
+          { label: 'Part 3 (P5–6)', url: 's-b3l1-p3.html', primary: true },
+          { label: '完整版 (20+1)', url: 's-b3l1.html', primary: false }
+        ],
+        keywords: 's-b3l1 b3l1 普高 senior the day i broke the rules ronald mcdonald billy 打破規定 重補修 sunny 龍騰 a1 a2 part 1 2 3 救命單字'
+      },
+      {
+        track: 'V',
+        trackLabel: '技高 Vocational',
+        code: 'V-B5L6',
+        titleEn: 'Overtourism in Barcelona',
+        titleZh: '過猶不及：巴塞隆納的過度旅遊',
+        publisher: '龍騰技高英文',
+        cefr: 'A2-B1',
+        cefrLabel: 'CEFR A2–B1 核心',
+        duration: '02:41',
+        videoId: 'pEmYgv7jj-A',
+        checkpointsSummary: '6 檢核點（是非 ‧ 填空 ‧ 複選 ‧ 單選 ‧ 反思）',
+        desc: '從 1992 年奧運後的觀光熱潮切入，探討巴塞隆納過度旅遊引發的噪音、Airbnb 租屋衝擊與市府管理對策；含 100 分制純客觀評分（含複選題）與永續旅遊反思投票。',
+        lessonUrl: 'v-b5l6.html',
+        keywords: 'v-b5l6 b5l6 技高 vocational overtourism barcelona too much of a good thing 巴塞隆納 過度旅遊 airbnb 永續旅遊 a2 b1 龍騰'
+      }
+    ];
+
+    let activeTrack = 'all';
+    let activeLevel = 'all';
+
+    function renderLessons() {
+      const q = (document.getElementById('hub-search').value || '').trim().toLowerCase();
+      const grid = document.getElementById('lesson-grid');
+      const emptyBox = document.getElementById('empty-box');
+
+      const countS = VIDEO_LESSONS.filter(x => x.track === 'S').length;
+      const countV = VIDEO_LESSONS.filter(x => x.track === 'V').length;
+      document.getElementById('count-all').textContent = VIDEO_LESSONS.length;
+      document.getElementById('count-s').textContent = countS;
+      document.getElementById('count-v').textContent = countV;
+
+      const filtered = VIDEO_LESSONS.filter(item => {
+        const trackOk = activeTrack === 'all' || item.track === activeTrack;
+        const levelOk = activeLevel === 'all' || item.cefr === activeLevel;
+        const textOk = !q || `${item.code} ${item.trackLabel} ${item.titleEn} ${item.titleZh} ${item.keywords}`.toLowerCase().includes(q);
+        return trackOk && levelOk && textOk;
+      });
+
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+      emptyBox.classList.add('hidden');
+
+      filtered.forEach(item => {
+        const isVoc = item.track === 'V';
+        const badgeCls = isVoc ? 'bg-emerald-700/95 text-white' : 'bg-navy/95 text-white';
+        const trackPillCls = isVoc
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+          : 'bg-slate-100 text-navy border-slate-200';
+        const card = document.createElement('article');
+        card.className = 'lesson-card bg-white border border-hairline rounded-2xl overflow-hidden flex flex-col sm:flex-row shadow-sm';
+        card.innerHTML = `
+          <div class="sm:w-5/12 relative bg-zinc-900 overflow-hidden min-h-[180px] sm:min-h-full">
+            <img src="https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg" alt="${item.code} ${item.titleEn}"
+                 class="thumb-img w-full h-full object-cover opacity-90" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md ${badgeCls} font-mono text-xs font-bold tracking-wider shadow-sm">
+              ${item.code}
+            </span>
+            <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/80 text-white font-mono text-[11px]">
+              ▶ ${item.duration}
+            </span>
+            <span class="absolute bottom-3 left-3 px-2 py-0.5 rounded bg-amber-400/95 text-ink font-mono text-[10px] font-bold">
+              ${item.cefrLabel}
+            </span>
+          </div>
+
+          <div class="sm:w-7/12 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded border font-bold ${trackPillCls}">${item.trackLabel}</span>
+                  <span class="text-bronze">${item.publisher}</span>
+                </span>
+                <span class="text-inkMuted">${item.checkpointsSummary}</span>
+              </div>
+              <div>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-navy leading-tight">
+                  ${item.titleEn}
+                </h2>
+                <p class="font-serif text-sm font-bold text-ink mt-0.5">${item.titleZh}</p>
+              </div>
+              <p class="text-xs text-inkMuted leading-relaxed">
+                ${item.desc}
+              </p>
+            </div>
+
+            ${Array.isArray(item.parts) && item.parts.length ? `
+            <div class="pt-3 border-t border-hairline flex flex-wrap items-center gap-1.5">
+              ${item.parts.map(pt => `
+                <a href="${pt.url}" target="_blank" rel="noopener"
+                   class="whitespace-nowrap inline-flex items-center px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition shadow-sm ${
+                     pt.primary ? 'bg-navy hover:bg-navyLight text-white' : 'border border-hairline bg-paperAlt hover:bg-white text-inkMuted hover:text-navy'
+                   }">
+                  ▶ ${pt.label}
+                </a>
+              `).join('')}
+            </div>` : `
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono text-inkMuted whitespace-nowrap truncate">獎狀圖卡 ‧ 雲端導學</span>
+              <a href="${item.lessonUrl}" target="_blank" rel="noopener"
+                 class="shrink-0 whitespace-nowrap inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-navy hover:bg-navyLight text-white text-xs font-bold transition shadow-sm">
+                <span>▶ 進入互動自學</span><span>➜</span>
+              </a>
+            </div>`}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('.track-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTrack = btn.dataset.track;
+        document.querySelectorAll('.track-pill').forEach(b => {
+          b.classList.remove('filter-pill-active');
+          b.classList.add('bg-white', 'text-inkMuted');
+        });
+        btn.classList.add('filter-pill-active');
+        btn.classList.remove('bg-white', 'text-inkMuted');
+        renderLessons();
+      });
+    });
+
+    document.querySelectorAll('.level-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeLevel = btn.dataset.level;
+        document.querySelectorAll('.level-pill').forEach(b => {
+          b.classList.remove('filter-pill-active');
+          b.classList.add('bg-white', 'text-inkMuted');
+        });
+        btn.classList.add('filter-pill-active');
+        btn.classList.remove('bg-white', 'text-inkMuted');
+        renderLessons();
+      });
+    });
+
+    document.getElementById('hub-search').addEventListener('input', renderLessons);
+    renderLessons();
+  </script>
+</body>
+</html>
